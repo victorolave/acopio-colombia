@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RegisterCenterForm } from "@/components/forms/register-center-form";
+import { RegisterCenterForm } from "@/components/open-site";
 import { SiteClosed } from "@/components/site-closed";
 import { SITE_CLOSED } from "@/lib/sunset";
 

@@ -1,4 +1,4 @@
-import { CentersExplorer } from "@/components/centers/centers-explorer";
+import { CentersExplorer } from "@/components/open-site";
 import { SiteClosed } from "@/components/site-closed";
 import { getPublicCenters } from "@/lib/centers";
 import { isStale } from "@/lib/format";
