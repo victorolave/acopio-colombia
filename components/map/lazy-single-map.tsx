@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 
 /**
- * Envoltura cliente para poder usar `ssr: false`: así MapLibre (~200 kB) sale
+ * Envoltura cliente para poder usar `ssr: false`: así MapLibre (~280 kB) sale
  * del bundle inicial de la ficha del centro. La dirección escrita y el botón
  * "Cómo llegar" funcionan aunque el mapa nunca cargue.
  */

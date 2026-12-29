@@ -105,7 +105,7 @@ La app **funciona sin Supabase**: con `SITE_OPEN=1` y sin más variables de ento
 
 Antes de abrir el PR, comprueba que sigue cumpliendo lo que el proyecto promete:
 
-- **La lista funciona sin el mapa.** MapLibre pesa ~200 kB y se carga aparte. Alguien en Quibdó con mala señal tiene que poder leer las direcciones aunque el mapa nunca cargue. No lo metas en el bundle inicial.
+- **La lista funciona sin el mapa.** MapLibre pesa ~280 kB y se carga aparte. Alguien en Quibdó con mala señal tiene que poder leer las direcciones aunque el mapa nunca cargue. No lo metas en el bundle inicial.
 - **La ubicación del visitante no sale del dispositivo.** Vive en `useGeolocation`, en memoria. No la guardes, no la mandes al servidor, no la pongas en la URL, no la mandes a la analítica.
 - **El estado nunca se comunica solo con color.** Verificado y reportado llevan icono y texto, por daltonismo y por lectores de pantalla.
 - **Nada de `pending` ni `disputed` en la interfaz pública.** Si tocas consultas, revisa que sigan filtrando.

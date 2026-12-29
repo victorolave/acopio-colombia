@@ -169,7 +169,7 @@ O conecta el repositorio en <https://vercel.com/new> y define las variables en *
 
 Pensado para conexiones malas durante una emergencia:
 
-- La **lista funciona sin el mapa**. MapLibre (~200 kB) se carga aparte y nunca bloquea el contenido.
+- La **lista funciona sin el mapa**. MapLibre (~280 kB) se carga aparte y nunca bloquea el contenido.
 - Server Components por defecto; JavaScript de cliente solo donde hace falta.
 - First Load JS: 120 kB en la portada, 124 kB en la ficha de un centro.
 - HTML semántico, navegación por teclado, foco visible, objetivos táctiles de 44 px, `aria-label` en mapas y estados nunca comunicados solo por color.

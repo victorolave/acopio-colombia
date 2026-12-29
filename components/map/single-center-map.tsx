@@ -29,6 +29,10 @@ export default function SingleCenterMap({ latitude, longitude, label, precise }:
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
     const el = document.createElement("div");
+    // Solo señala el lugar, no se puede pulsar. Sin un rol propio, MapLibre le
+    // pone `role="button"` y un lector de pantalla anunciaría un botón que no
+    // hace nada.
+    el.setAttribute("role", "img");
     el.setAttribute("aria-label", label);
     el.style.cssText =
       "width:24px;height:24px;border-radius:50% 50% 50% 2px;transform:rotate(45deg);background:#12715b;border:3px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.35)";
