@@ -145,10 +145,8 @@ export default function CentersMap({
         .setLngLat([center.longitude, center.latitude])
         .addTo(map);
 
-      // El `aria-label` se pone DESPUÉS de construir el marcador, no antes.
-      // MapLibre escribe el suyo —«Map marker», igual para todos— sobre el
-      // elemento que se le pasa, así que ponerlo arriba no servía de nada: los
-      // 118 marcadores se anunciaban idénticos y un lector de pantalla no podía
+      // Cada marcador lleva el nombre de su centro. Sin él, MapLibre les pone a
+      // todos el mismo —«Map marker»— y un lector de pantalla no podría
       // distinguir un acopio de otro.
       el.setAttribute("aria-label", `${center.name}, ${center.municipality}`);
 
