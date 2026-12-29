@@ -12,7 +12,7 @@ export function ChivaPlan({ className }: { className?: string }) {
   return (
     <svg viewBox="-50 -268 440 340" className={className} aria-hidden focusable={false}>
       <g className={styles.plan}>
-        <Chiva loaded={false} night={false} />
+        <Chiva night={false} />
       </g>
       <g className={styles.measure}>
         {/* Carga pendiente: la silueta punteada de lo que pone quien lo reutilice */}

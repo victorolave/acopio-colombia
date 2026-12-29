@@ -1,23 +1,20 @@
+import { BLUE, CREAM, GREEN, RED, YELLOW } from "./palette";
+
 /**
  * La chiva: el bus de carga y pasajeros de las veredas colombianas. Mira a la
  * derecha y su origen (0,0) es el punto donde la rueda trasera toca la vía.
  *
- * `loaded` cuenta la historia: de noche va con el techo lleno de donaciones y al
- * amanecer vuelve vacía, porque ya las entregó.
+ * `night` cuenta la historia: de noche va con las luces encendidas y el techo
+ * lleno de donaciones, y al amanecer vuelve vacía, porque ya las entregó.
  */
-const RED = "#d5402b";
-const YELLOW = "#f7bb3d";
-const BLUE = "#2566a8";
-const GREEN = "#1f8a63";
-const CREAM = "#fff1d6";
 const DARK = "#14201f";
 
-export function Chiva({ loaded, night }: { loaded: boolean; night: boolean }) {
+export function Chiva({ night }: { night: boolean }) {
   return (
     <g>
       {night && <path d="M322-66 620-34V34L322-52Z" fill="url(#farewell-beam)" />}
 
-      {loaded && <Load />}
+      {night && <Load />}
 
       {/* Parrilla del techo */}
       <path d="M-4-176H238M-4-176v14M44-176v14M92-176v14M140-176v14M188-176v14M238-176v14" stroke={DARK} strokeWidth="4" strokeLinecap="round" fill="none" />

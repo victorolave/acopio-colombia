@@ -1,5 +1,6 @@
 import { Chiva } from "./chiva";
 import styles from "./farewell.module.css";
+import { BLUE, GREEN, RED, YELLOW } from "./palette";
 
 /**
  * El mismo paisaje de los Andes en dos momentos. Abre la página de noche y la
@@ -127,7 +128,7 @@ export function Scene({ time, className }: { time: "night" | "dawn"; className?:
 
       <g transform={night ? "translate(838 750) rotate(1)" : "translate(1156 752) scale(-1 1)"}>
         <g className={night ? styles.arrive : undefined}>
-          <Chiva loaded={night} night={night} />
+          <Chiva night={night} />
         </g>
       </g>
 
@@ -213,9 +214,9 @@ function House({ x, y, w, h, trim, c, windows = 2 }: HouseProps) {
 function Village({ c }: { c: Palette }) {
   return (
     <g>
-      <House x={500} y={650} w={56} h={34} trim="#2566a8" c={c} />
-      <House x={690} y={648} w={60} h={34} trim="#d5402b" c={c} />
-      <House x={566} y={646} w={42} h={32} trim="#f7bb3d" c={c} windows={1} />
+      <House x={500} y={650} w={56} h={34} trim={BLUE} c={c} />
+      <House x={690} y={648} w={60} h={34} trim={RED} c={c} />
+      <House x={566} y={646} w={42} h={32} trim={YELLOW} c={c} windows={1} />
       {/* Iglesia */}
       <g transform="translate(618 668)">
         <rect x="0" y="-62" width="58" height="62" fill={c.wall} />
@@ -227,10 +228,10 @@ function Village({ c }: { c: Palette }) {
         <path d="M20 0v-22a9 9 0 0 1 18 0V0Z" fill="#7a3b2a" />
         <circle cx="29" cy="-46" r="6" fill={c.window} />
       </g>
-      <House x={470} y={690} w={74} h={38} trim="#d5402b" c={c} windows={3} />
-      <House x={556} y={694} w={58} h={36} trim="#1f8a63" c={c} />
-      <House x={682} y={698} w={70} h={38} trim="#2566a8" c={c} windows={3} />
-      <House x={762} y={690} w={48} h={34} trim="#f7bb3d" c={c} windows={1} />
+      <House x={470} y={690} w={74} h={38} trim={RED} c={c} windows={3} />
+      <House x={556} y={694} w={58} h={36} trim={GREEN} c={c} />
+      <House x={682} y={698} w={70} h={38} trim={BLUE} c={c} windows={3} />
+      <House x={762} y={690} w={48} h={34} trim={YELLOW} c={c} windows={1} />
     </g>
   );
 }

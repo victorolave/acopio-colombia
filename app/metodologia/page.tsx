@@ -123,11 +123,8 @@ export default async function MetodologiaPage() {
 
       {/* Va justo después de «Antes de desplazarte» a propósito: acabamos de
           admitir que el dato envejece y que hay que confirmar por teléfono.
-          Ese es el momento en que la petición de ayuda se entiende sola. */}
-      {/* Con el sitio cerrado no hay nada que revalidar, y pedir voluntarios
-          para un sitio que ya no publica es hacerle perder el tiempo a quien
-          responde. La metodología en sí SÍ sobrevive al cierre: explica cómo se
-          hizo esto y es lo único de la página que no caduca. */}
+          Ese es el momento en que la petición de ayuda se entiende sola.
+          Con el sitio cerrado no se pide: ya no hay nada que revalidar. */}
       {!SITE_CLOSED && <VolunteerCallout staleCount={staleCount} totalCount={centers.length} />}
 
       <h2 className="mt-8 text-xl font-semibold text-ink-900">Privacidad</h2>

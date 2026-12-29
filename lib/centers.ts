@@ -120,12 +120,9 @@ function byDefaultRelevance(a: CollectionCenter, b: CollectionCenter): number {
 /**
  * Centros publicables (verificados + reportados), en el orden por defecto.
  *
- * El corte por `SITE_CLOSED` va ANTES de consultar nada: con el sitio cerrado
- * no hay centro publicable, venga de Supabase o del seed estático. Se
- * corta aquí y en `getCenterBySlug()` —las dos puertas de entrada a los datos
- * públicos— y no en cada página, porque lo que se garantiza es que ninguna ruta pueda servir un dato
- * rancio por olvido: lista, mapa, búsqueda, `sitemap` y `generateStaticParams`
- * cuelgan todos de esta función.
+ * Con el sitio cerrado no hay centro publicable, venga de Supabase o del seed.
+ * Se corta aquí y en `getCenterBySlug()`, las dos puertas de entrada a los datos
+ * públicos, para que ninguna ruta pueda servir un dato vencido por olvido.
  */
 export async function getPublicCenters(): Promise<CollectionCenter[]> {
   if (SITE_CLOSED) return [];

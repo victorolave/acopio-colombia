@@ -1,7 +1,7 @@
 /* La página va de la noche al amanecer: cada sección empieza en el color en que
    termina la anterior, para que se lea como un solo cielo. */
 .page {
-  --night: #06191d;
+  --night: var(--color-night);
   --amber: #ffc861;
   --cream: #fff1d6;
   --ink: #0b2b2a;
@@ -27,12 +27,12 @@
 /* Mientras la escena ocupa solo la parte baja, el cielo se queda más oscuro que
    la cordillera; si no, las montañas se funden y el nevado parece flotar. */
 .night {
-  background: linear-gradient(#06191d, #0b3238 60%, #0f3d43);
+  background: linear-gradient(var(--night), #0b3238 60%, #0f3d43);
 }
 
 @media (min-width: 64rem) {
   .night {
-    background: linear-gradient(#06191d, #0b3238 45%, #1d6463 82%);
+    background: linear-gradient(var(--night), #0b3238 45%, #1d6463 82%);
   }
 }
 

@@ -24,9 +24,15 @@
   --color-caution-100: #fef3c7;
   --color-caution-50: #fffbeb;
 
+  /* El cielo con que empieza la despedida; la cabecera lo continúa. */
+  --color-night: #06191d;
+
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
 }
+
+/* `farewell:` se aplica solo en las pantallas que muestran la despedida. */
+@custom-variant farewell (body:has([data-farewell]) &);
 
 html {
   -webkit-text-size-adjust: 100%;

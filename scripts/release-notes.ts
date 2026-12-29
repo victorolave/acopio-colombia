@@ -30,6 +30,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { REPO_URL } from "../lib/sunset";
 
 /**
  * Archivos cuyo cambio afecta a lo que alguien va a leer para ir a un lugar.
@@ -53,8 +54,6 @@ const RUTAS_DE_DATOS = ["data/", "docs/sources.md"];
  * insertan ENCIMA de él y nunca lo reescriben.
  */
 const MARCA = "<!-- release-notes:inicio -->";
-
-const REPO = "https://github.com/victorolave/acopio-colombia";
 
 /**
  * Ruta absoluta al CHANGELOG, resuelta desde este archivo.
@@ -255,8 +254,8 @@ function insertarEnChangelog(
   let salida = contenido.replace(MARCA, `${MARCA}\n\n${seccion}`);
 
   const enlace = anterior
-    ? `[${version}]: ${REPO}/compare/${anterior}...v${version}`
-    : `[${version}]: ${REPO}/releases/tag/v${version}`;
+    ? `[${version}]: ${REPO_URL}/compare/${anterior}...v${version}`
+    : `[${version}]: ${REPO_URL}/releases/tag/v${version}`;
 
   // Se inserta antes del primer enlace de versión existente para que la lista
   // de referencias quede en el mismo orden que las secciones.

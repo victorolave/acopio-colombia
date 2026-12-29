@@ -164,18 +164,11 @@ function Kept({ word, children }: { word: string; children: React.ReactNode }) {
 }
 
 function Item({ href, children }: { href: string; children: React.ReactNode }) {
-  const className = cn(styles.link, "inline-flex min-h-11 items-center");
   return (
     <li>
-      {href.startsWith("/") ? (
-        <Link href={href} className={className}>
-          {children}
-        </Link>
-      ) : (
-        <a href={href} className={className}>
-          {children}
-        </a>
-      )}
+      <Link href={href} className={cn(styles.link, "inline-flex min-h-11 items-center")}>
+        {children}
+      </Link>
     </li>
   );
 }

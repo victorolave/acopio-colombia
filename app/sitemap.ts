@@ -4,8 +4,6 @@ import { SITE_CLOSED } from "@/lib/sunset";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  // Vacío tras el cierre: `getAllSlugs()` cuelga de `getPublicCenters()`.
-  const slugs = await getAllSlugs();
   const now = new Date();
 
   // Tras el cierre quedan la despedida y la metodología. Dejar `/registrar` en el
@@ -17,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${base}/metodologia`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     ];
   }
+
+  const slugs = await getAllSlugs();
 
   return [
     { url: base, lastModified: now, changeFrequency: "hourly", priority: 1 },
