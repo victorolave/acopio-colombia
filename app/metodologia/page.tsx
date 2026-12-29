@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { VolunteerCallout } from "@/components/volunteer-callout";
 import { getPublicCenters } from "@/lib/centers";
+import { SITE_CLOSED } from "@/lib/sunset";
 import { isStale } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Metodología",
-  description:
-    "Cómo verificamos los centros de acopio publicados en Acopio Colombia y qué significa cada estado de verificación.",
+  description: SITE_CLOSED
+    ? "Cómo verificábamos los centros de acopio en Acopio Colombia, un sitio ya cerrado, y qué significaba cada estado de verificación."
+    : "Cómo verificamos los centros de acopio publicados en Acopio Colombia y qué significa cada estado de verificación.",
 };
 
 /**
@@ -51,7 +53,15 @@ export default async function MetodologiaPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-ink-900">¿Cómo verificamos los centros?</h1>
+      <h1 className="text-2xl font-bold text-ink-900">
+        {SITE_CLOSED ? "Cómo verificábamos los centros" : "¿Cómo verificamos los centros?"}
+      </h1>
+      {SITE_CLOSED && (
+        <p className="mt-3 rounded-lg bg-caution-50 px-3 py-2 text-sm text-caution-700">
+          Este sitio cerró: ya no publica centros de acopio ni recibe registros. Lo que sigue describe
+          cómo funcionó durante la emergencia y se conserva como se escribió entonces, en presente.
+        </p>
+      )}
 
       <div className="mt-4 space-y-4 text-ink-700">
         <p>
@@ -98,17 +108,24 @@ export default async function MetodologiaPage() {
       <h2 className="mt-8 text-xl font-semibold text-ink-900">Antes de desplazarte</h2>
       <p className="mt-2 text-ink-700">
         La situación puede cambiar rápidamente. Revisa la fecha de actualización y, cuando exista un
-        teléfono, comunícate directamente con el centro. Si encuentras información incorrecta,{" "}
-        <Link href="/" className="text-brand-700 underline underline-offset-2">
-          repórtala desde la ficha del centro
-        </Link>
-        .
+        teléfono, comunícate directamente con el centro.
+        {!SITE_CLOSED && (
+          <>
+            {" "}
+            Si encuentras información incorrecta,{" "}
+            <Link href="/" className="text-brand-700 underline underline-offset-2">
+              repórtala desde la ficha del centro
+            </Link>
+            .
+          </>
+        )}
       </p>
 
       {/* Va justo después de «Antes de desplazarte» a propósito: acabamos de
           admitir que el dato envejece y que hay que confirmar por teléfono.
-          Ese es el momento en que la petición de ayuda se entiende sola. */}
-      <VolunteerCallout staleCount={staleCount} totalCount={centers.length} />
+          Ese es el momento en que la petición de ayuda se entiende sola.
+          Con el sitio cerrado no se pide: ya no hay nada que revalidar. */}
+      {!SITE_CLOSED && <VolunteerCallout staleCount={staleCount} totalCount={centers.length} />}
 
       <h2 className="mt-8 text-xl font-semibold text-ink-900">Privacidad</h2>
       <p className="mt-2 text-ink-700">

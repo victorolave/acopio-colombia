@@ -5,6 +5,7 @@ import COORDINATES from "@/data/coordinates.json";
 import { hasEnded } from "./format";
 import { canConfirmBeforeGoing } from "./schedule";
 import { createSupabasePublicClient } from "./supabase/public";
+import { SITE_CLOSED } from "./sunset";
 import type { CollectionCenter, LocationPrecision, VerificationStatus } from "./types";
 
 /** Estados que se muestran al público. `pending` y `disputed` nunca salen. */
@@ -116,8 +117,16 @@ function byDefaultRelevance(a: CollectionCenter, b: CollectionCenter): number {
   return rank(a) - rank(b) || a.name.localeCompare(b.name, "es");
 }
 
-/** Centros publicables (verificados + reportados), en el orden por defecto. */
+/**
+ * Centros publicables (verificados + reportados), en el orden por defecto.
+ *
+ * Con el sitio cerrado no hay centro publicable, venga de Supabase o del seed.
+ * Se corta aquí y en `getCenterBySlug()`, las dos puertas de entrada a los datos
+ * públicos, para que ninguna ruta pueda servir un dato vencido por olvido.
+ */
 export async function getPublicCenters(): Promise<CollectionCenter[]> {
+  if (SITE_CLOSED) return [];
+
   const supabase = createSupabasePublicClient();
 
   if (supabase) {
@@ -149,6 +158,8 @@ export async function getPublicCenters(): Promise<CollectionCenter[]> {
  * `app/centros/[slug]/page.tsx` ya consulta `hasEnded()` para mostrarlo.
  */
 export async function getCenterBySlug(slug: string): Promise<CollectionCenter | null> {
+  if (SITE_CLOSED) return null;
+
   const supabase = createSupabasePublicClient();
 
   if (supabase) {

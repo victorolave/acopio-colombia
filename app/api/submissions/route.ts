@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { evidenceKind, submissionSchema, type EvidenceKind } from "@/lib/validation";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { CLOSED_MESSAGE, SITE_CLOSED } from "@/lib/sunset";
 import { slugify } from "@/lib/utils";
 
 /**
@@ -23,6 +24,8 @@ const EVIDENCE_NOTE: Record<EvidenceKind, string> = {
  * principio central del producto.
  */
 export async function POST(request: Request) {
+  if (SITE_CLOSED) return NextResponse.json({ error: CLOSED_MESSAGE }, { status: 410 });
+
   const ip = clientIp(request);
   const limit = rateLimit(`submission:${ip}`, 5, 3600);
   if (!limit.allowed) {

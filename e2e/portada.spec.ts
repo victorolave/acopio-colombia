@@ -1,5 +1,9 @@
 import { test, expect } from "@playwright/test";
 
+// El sitio está cerrado por defecto (`lib/sunset.ts`). Estas pruebas cubren el
+// buscador abierto: compila, arranca y ejecútalas con `SITE_OPEN=1`.
+test.skip(process.env.SITE_OPEN !== "1", "El sitio está cerrado.");
+
 /**
  * Cada prueba de este archivo corresponde a algo que se rompió de verdad.
  * No son pruebas defensivas hipotéticas.

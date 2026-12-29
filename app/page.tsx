@@ -1,10 +1,18 @@
-import { CentersExplorer } from "@/components/centers/centers-explorer";
+import { CentersExplorer } from "@/components/open-site";
+import { SiteClosed } from "@/components/site-closed";
 import { getPublicCenters } from "@/lib/centers";
 import { isStale } from "@/lib/format";
+import { SITE_CLOSED } from "@/lib/sunset";
 
 export const revalidate = 300;
 
 export default async function HomePage() {
+  // Se comprueba antes de pedir los centros: con el sitio cerrado
+  // `getPublicCenters()` devuelve una lista vacía, y una portada con el mapa y
+  // los filtros intactos sobre cero resultados parece una app rota, no un
+  // proyecto que terminó. El cierre se explica, no se insinúa con un vacío.
+  if (SITE_CLOSED) return <SiteClosed />;
+
   const centers = await getPublicCenters();
 
   const verified = centers.filter((c) => c.verification_status === "verified").length;

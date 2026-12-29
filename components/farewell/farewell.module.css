@@ -1,0 +1,167 @@
+/* La página va de la noche al amanecer: cada sección empieza en el color en que
+   termina la anterior, para que se lea como un solo cielo. */
+.page {
+  --night: var(--color-night);
+  --amber: #ffc861;
+  --cream: #fff1d6;
+  --ink: #0b2b2a;
+  --ground: #0b3b33;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--font-farewell-sans), var(--font-sans);
+}
+
+.page ::selection {
+  background: var(--amber);
+  color: var(--night);
+}
+
+.display {
+  font-family: var(--font-farewell-serif), Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+/* Mientras la escena ocupa solo la parte baja, el cielo se queda más oscuro que
+   la cordillera; si no, las montañas se funden y el nevado parece flotar. */
+.night {
+  background: linear-gradient(var(--night), #0b3238 60%, #0f3d43);
+}
+
+@media (min-width: 64rem) {
+  .night {
+    background: linear-gradient(var(--night), #0b3238 45%, #1d6463 82%);
+  }
+}
+
+.dusk {
+  background: linear-gradient(var(--night), #0b3238 40%, #3f5d5e 75%, #b7805f);
+}
+
+.dawn {
+  background: linear-gradient(#b7805f, #f0a366 14%, #ffc98a 34%, #ffdf9f 60%);
+  color: var(--ink);
+}
+
+.scene {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  /* En pantallas bajas el dibujo se recorta por arriba: que se desvanezca. */
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 160ms ease-out;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.page :where(a):focus-visible {
+  outline-color: currentColor;
+}
+
+.keepsake {
+  display: inline-block;
+  height: 1.05em;
+  width: 1.05em;
+  margin-inline: 0.06em 0.1em;
+  vertical-align: -0.17em;
+}
+
+/* La chiva como plano: mismo dibujo, solo línea. El relleno es el del fondo para
+   que cada pieza tape a la de atrás. */
+.plan * {
+  stroke: var(--cream);
+  stroke-width: 1.75;
+}
+
+.plan :not([fill="none"]) {
+  fill: var(--ground);
+}
+
+.measure {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.75;
+}
+
+.note {
+  fill: var(--amber);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.country {
+  fill: #0d3539;
+  stroke: #1d5a5b;
+  stroke-width: 2;
+}
+
+.window {
+  fill: var(--amber);
+}
+
+.city {
+  fill: #a9cfc4;
+  font-size: 19px;
+}
+
+/* Un solo recurso de movimiento por escena, y siempre partiendo de algo que ya
+   se entiende quieto. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: arrive 2600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  /* Las ventanas se encienden y el sol sube con el desplazamiento. Donde el
+     navegador no lo admite, están encendidas y arriba desde el principio. */
+  @supports (animation-timeline: view()) {
+    .lights {
+      view-timeline-name: --lights;
+    }
+
+    .window {
+      animation: light-up linear both;
+      animation-timeline: --lights;
+      animation-range: cover calc(12% + var(--i) * 0.17%) cover calc(16% + var(--i) * 0.17%);
+    }
+
+    .sunrise {
+      view-timeline-name: --sunrise;
+    }
+
+    .sun {
+      animation: sunrise linear both;
+      animation-timeline: --sunrise;
+      animation-range: entry 20% entry 100%;
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(-520px);
+  }
+}
+
+@keyframes light-up {
+  from {
+    fill: #1a4a4c;
+  }
+}
+
+@keyframes sunrise {
+  from {
+    transform: translateY(260px);
+  }
+}

@@ -3,15 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TrackCenterView } from "@/components/analytics-events";
 import { IconAlert, IconArrowLeft, IconClock, IconClose } from "@/components/ui/icons";
-import { CenterActionBar } from "@/components/centers/center-action-bar";
 import SingleCenterMap from "@/components/map/lazy-single-map";
 import { PrecisionNotice, VerificationBadge } from "@/components/centers/verification-badge";
-import { ReportCenterForm } from "@/components/forms/report-center-form";
+import { CenterActionBar, ReportCenterForm } from "@/components/open-site";
+import { SiteClosed } from "@/components/site-closed";
 import { Badge } from "@/components/ui/badge";
 import { getAllSlugs, getCenterBySlug } from "@/lib/centers";
 import { formatDate, formatDateTime, hasEnded, isStale, relativeTime, staleAfterHours } from "@/lib/format";
 import { CENTER_TYPE_LABELS } from "@/lib/items";
 import { tripAdvisory } from "@/lib/schedule";
+import { SITE_CLOSED } from "@/lib/sunset";
 import { cn } from "@/lib/utils";
 
 
@@ -27,6 +28,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  if (SITE_CLOSED) return { title: "Publicación cerrada", robots: { index: false, follow: true } };
+
   const { slug } = await params;
   const center = await getCenterBySlug(slug);
   if (!center) return { title: "Centro no encontrado" };
@@ -43,6 +46,13 @@ export async function generateMetadata({
 }
 
 export default async function CenterDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  // Deliberadamente NO es un 404. `getCenterBySlug()` documenta por qué una
+  // ficha vencida sigue respondiendo: quien llega desde un enlace guardado trae
+  // una pregunta y merece una respuesta, no el vacío. Con el sitio cerrado
+  // la respuesta ya no puede ser el centro —no hay nadie revalidándolo— pero
+  // sigue siendo una respuesta.
+  if (SITE_CLOSED) return <SiteClosed />;
+
   const { slug } = await params;
   const center = await getCenterBySlug(slug);
   if (!center) notFound();

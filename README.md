@@ -6,11 +6,13 @@
 
 **→ https://emergency-rosy.vercel.app**
 
+> **El sitio está cerrado.** Ya no publica centros de acopio porque nadie los revalida. El código y los datos quedan como archivo. Para volver a abrirlo en otra emergencia, sigue la guía de [DATOS.md](DATOS.md#si-la-adaptas-a-otra-emergencia).
+
 Sitio nacional para encontrar **centros de acopio cercanos** tras el terremoto de magnitud 7,4 del **10 de agosto de 2026** (epicentro: San José del Palmar, Chocó).
 
 Responde en segundos a una sola pregunta: **¿dónde puedo llevar ayuda cerca de mí?**
 
-- 90 centros publicados en 26 departamentos
+- 144 centros publicados al cierre, en Bogotá y 26 departamentos
 - Cada centro muestra **qué recibe, cuándo se verificó y cuál es la fuente**
 - Nada se publica automáticamente: los envíos de la comunidad quedan `pending` hasta revisión
 
@@ -46,12 +48,12 @@ Sin PostGIS: las distancias se calculan con **Haversine en el cliente** sobre un
 ```bash
 pnpm install
 cp env.example .env.local
-pnpm run dev
+SITE_OPEN=1 pnpm run dev   # sin SITE_OPEN verás la página de cierre
 ```
 
 Abre <http://localhost:3000>.
 
-> **La app arranca sin Supabase.** Si no configuras las variables, sirve el seed nacional estático de `data/centers.ts` en modo solo lectura. Esto permite desplegar en minutos; el registro de centros y los reportes requieren Supabase.
+> **La app arranca sin Supabase.** Con `SITE_OPEN=1` y sin las demás variables, sirve el seed nacional estático de `data/centers.ts` en modo solo lectura. Esto permite desplegar en minutos; el registro de centros y los reportes requieren Supabase.
 
 ---
 
@@ -59,13 +61,14 @@ Abre <http://localhost:3000>.
 
 | Variable | Obligatoria | Descripción |
 |---|---|---|
+| `SITE_OPEN` | Sí, para abrir el sitio | `1` publica los centros. Sin ella se muestra la despedida. Va en el build y en el arranque |
 | `NEXT_PUBLIC_SUPABASE_URL` | No¹ | URL del proyecto Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | No¹ | Clave pública (anon) |
 | `SUPABASE_SERVICE_ROLE_KEY` | No¹ | **Solo servidor.** Nunca con prefijo `NEXT_PUBLIC_` |
 | `NEXT_PUBLIC_MAP_STYLE_URL` | No | Estilo del mapa. Por defecto OpenFreeMap Liberty |
 | `NEXT_PUBLIC_SITE_URL` | Sí en producción | Para metadata, OpenGraph y sitemap |
 
-¹ Sin ellas la app funciona en modo solo lectura con el seed estático.
+¹ Sin ellas, y con `SITE_OPEN=1`, la app funciona en modo solo lectura con el seed estático.
 
 ---
 
@@ -150,6 +153,7 @@ update public.collection_centers set moderated_at = null where slug = '<slug>';
 ```bash
 npm i -g vercel
 vercel link
+vercel env add SITE_OPEN   # 1 para publicar; sin ella sale la despedida
 vercel env add NEXT_PUBLIC_SUPABASE_URL
 vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY
 vercel env add SUPABASE_SERVICE_ROLE_KEY
@@ -200,7 +204,7 @@ docs/           sources.md (trazabilidad completa)
 
 Los aportes son bienvenidos. Lee **[CONTRIBUTING.md](CONTRIBUTING.md)** antes de empezar: en este proyecto los aportes de **datos** se revisan con un criterio más estricto que los de **código**, porque una dirección equivocada aquí manda a alguien a conducir dos horas hasta un lugar que no recibe nada.
 
-Lo más útil que puedes hacer ahora mismo: tomar uno de los 23 centros `reported` y confirmarlo contra el canal propio de la entidad. La lista priorizada está en [`docs/sources.md`](docs/sources.md) §7.
+Con el sitio cerrado ya no se agregan ni se revalidan centros de este terremoto. Lo más útil ahora es mejorar el código o la [guía para reutilizarlo](DATOS.md#si-la-adaptas-a-otra-emergencia).
 
 Las reglas de verificación no son solo documentación: están **como código** en `scripts/validate-seed.ts` y corren en CI en cada pull request. Rechazan automáticamente fuentes anteriores al terremoto, `verified` sin fuente institucional, coordenadas fuera de Colombia y duplicados.
 
@@ -215,12 +219,12 @@ pnpm run validate:seed
 
 Código bajo [MIT](LICENSE) — © 2026 Victor Olave ([@victorolave](https://github.com/victorolave)).
 
-Los **datos** son otra cosa: ver [DATOS.md](DATOS.md). Resumen — provienen de fuentes públicas de terceros citadas en [`docs/sources.md`](docs/sources.md), de 90 centros publicados, 67 están confirmados en el canal propio de la entidad responsable y 23 provienen de medios que la citan; además, la mayoría de los pines no son exactos. Si reutilizas este proyecto, **verifica los datos antes de publicarlos**.
+Los **datos** son otra cosa: ver [DATOS.md](DATOS.md). Resumen — provienen de fuentes públicas de terceros citadas en [`docs/sources.md`](docs/sources.md), de los 144 centros publicados al cierre, 108 estaban confirmados en el canal propio de la entidad responsable y 36 provenían de medios que la citan; además, la mayoría de los pines no son exactos. Si reutilizas este proyecto, **verifica los datos antes de publicarlos**.
 
 ## Estado y pendientes
 
 Ver la sección **«Datos que deben validarse manualmente»** en [`docs/sources.md`](docs/sources.md). Lo más relevante:
 
-- 67 centros están confirmados en el canal propio de la entidad responsable; 23 provienen de medios que la citan.
+- Al cierre, 108 centros estaban confirmados en el canal propio de la entidad responsable; 36 provenían de medios que la citan.
 - La mayoría de los pines no son exactos y están marcados como tal en la interfaz.
-- 2 registros quedaron en disputa y **no se publican**.
+- 3 registros del seed quedaron en disputa y **no se publican**.

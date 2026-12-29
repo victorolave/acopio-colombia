@@ -40,7 +40,7 @@ const EARTHQUAKE_DATE = "2026-08-10";
  * responsable, deja constancia de quién lo comprobó y documenta en
  * docs/sources.md.
  */
-const OFFICIAL_ACCOUNTS = [
+const OFFICIAL_ACCOUNTS: { url: string; entidad: string; comprobadoPor: string }[] = [
   {
     url: "https://www.instagram.com/tigresasdelapatriaoficial",
     entidad:
