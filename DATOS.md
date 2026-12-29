@@ -28,7 +28,7 @@ Presta atención especial a `scripts/validate-seed.ts`: la constante `EARTHQUAKE
 
 ### Qué cambiar, en orden
 
-1. **Los centros.** En `data/centers.ts` deja `SEED_CENTERS` como una lista vacía (`[]`), sin borrar los tipos, y en `data/coordinates.json` deja `{}`. Quita de `scripts/geocode.ts` las consultas y correcciones manuales de este terremoto.
+1. **Los centros.** En `data/centers.ts` conserva solo los tipos y `export const SEED_CENTERS: SeedCenter[] = [];`: las constantes y funciones de esta emergencia quedarían sin uso y `pnpm run lint` fallaría. En `data/coordinates.json` deja `{}`. Quita de `scripts/geocode.ts` las consultas y correcciones manuales de este terremoto.
 2. **Las excepciones.** En `scripts/validate-seed.ts` vacía `OFFICIAL_ACCOUNTS`, `SIN_ENLACE_APROBADOS` y `SIN_ARTICULOS_APROBADOS`. Si no, las cuentas autorizadas para esta emergencia seguirían sirviendo para marcar centros como verificados en la tuya.
 3. **La fecha.** Cambia `EARTHQUAKE_DATE` en `scripts/validate-seed.ts` y `EVENT_AT` en `lib/format.ts`.
 4. **Tu contacto.** `NOMINATIM_USER_AGENT`, en `lib/geocoding.ts`, identifica a este proyecto ante el geocodificador. Pon el tuyo.
@@ -36,7 +36,7 @@ Presta atención especial a `scripts/validate-seed.ts`: la constante `EARTHQUAKE
 6. **La despedida.** Como el sitio está cerrado por defecto, la verás hasta que lo abras, y otra vez cuando lo cierres. Cambia `components/site-closed.tsx`, `components/farewell/windows.json` (los 144 puntos del mapa), `public/despedida.png`, el título de `app/layout.tsx` y el crédito y los enlaces de `lib/sunset.ts`.
 7. **El país, si no es Colombia.** Los límites de coordenadas están en `lib/geocoding.ts`, `lib/validation.ts`, `scripts/validate-seed.ts` y `supabase/migrations/0001_init.sql`. El país y el prefijo telefónico, en `lib/geocoding.ts` y `lib/maps.ts`; los departamentos, en `lib/validation.ts`; la zona horaria, en `lib/format.ts`.
 8. **Tus centros.** Agrégalos con su fuente y ejecuta, en este orden, `pnpm run geocode`, `pnpm run validate:seed` y `pnpm run seed:build`. El resto de la instalación está en el [README](README.md#setup).
-9. **Las pruebas.** `e2e/portada.spec.ts` y `e2e/registrar.spec.ts` buscan ciudades y artículos de este terremoto: ajústalas a tus datos.
+9. **Las pruebas.** `e2e/portada.spec.ts` y `e2e/registrar.spec.ts` buscan ciudades y artículos de este terremoto, y `e2e/cierre.spec.ts` comprueba los textos de la despedida: ajústalas a lo que cambies.
 10. **Ábrelo.** Define `SITE_OPEN=1` en el build y en el arranque.
 
 Y antes de publicarlo, decide quién va a revalidar los centros cada día y quién cierra el sitio cuando ya nadie lo haga.
