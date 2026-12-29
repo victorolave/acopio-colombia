@@ -6,13 +6,13 @@ body:
   - type: markdown
     attributes:
       value: |
+        **El sitio está cerrado y ya no agrega centros de este terremoto.** Esta plantilla se conserva para quien reutilice el proyecto.
+
         Gracias. Antes de empezar, dos cosas que ahorran tiempo a todos:
 
         **Necesitamos una fuente comprobable.** «Yo sé que existe» no basta, no porque no te creamos, sino porque quien lea el sitio tiene que poder verificarlo por su cuenta.
 
         **Debe ser de ESTA emergencia.** Colombia tuvo una campaña por los sismos de Venezuela en junio de 2026 y varias direcciones se reciclaron. La fuente tiene que ser del **10 de agosto de 2026 o posterior**.
-
-        Si prefieres no usar GitHub, puedes registrarlo desde el sitio en [/registrar](https://emergency-rosy.vercel.app/registrar).
 
   - type: input
     id: nombre

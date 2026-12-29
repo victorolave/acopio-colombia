@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { CLOSED_MESSAGE, SITE_CLOSED } from "@/lib/sunset";
 import {
   addressQuery,
   classifyPrecision,
@@ -36,6 +37,8 @@ type Found = {
 };
 
 export async function POST(request: Request) {
+  if (SITE_CLOSED) return NextResponse.json({ error: CLOSED_MESSAGE }, { status: 410 });
+
   const ip = clientIp(request);
 
   const perClient = rateLimit(`geocode:${ip}`, 30, 3600);

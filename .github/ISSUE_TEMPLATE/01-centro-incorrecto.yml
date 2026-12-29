@@ -8,7 +8,7 @@ body:
       value: |
         Este es el issue más importante del proyecto. Si alguien está a punto de conducir hasta un lugar que ya no recibe donaciones, esto lo evita.
 
-        **Si es urgente y estás en el sitio**, usa también el botón «¿Información incorrecta? Reportar» en la ficha del centro: llega directo al panel de moderación.
+        **El sitio está cerrado y ya no publica centros.** Usa esta plantilla solo si alguna página todavía muestra una dirección.
 
   - type: input
     id: centro

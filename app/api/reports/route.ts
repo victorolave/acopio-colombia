@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { reportSchema } from "@/lib/validation";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { CLOSED_MESSAGE, SITE_CLOSED } from "@/lib/sunset";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -10,6 +11,8 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  * NO modifica el centro: queda registrado para revisión de un administrador.
  */
 export async function POST(request: Request) {
+  if (SITE_CLOSED) return NextResponse.json({ error: CLOSED_MESSAGE }, { status: 410 });
+
   const ip = clientIp(request);
   const limit = rateLimit(`report:${ip}`, 10, 3600);
   if (!limit.allowed) {

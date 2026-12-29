@@ -1,5 +1,7 @@
 # Cómo contribuir
 
+> **El sitio está cerrado.** Ya no se agregan ni se revalidan centros de este terremoto, así que los aportes que siguen teniendo sentido son de código y documentación. Las normas de datos se conservan para quien [reutilice el proyecto en otra emergencia](DATOS.md#si-la-adaptas-a-otra-emergencia).
+
 Gracias por querer ayudar. Antes de nada, lo único que hay que entender de este proyecto:
 
 > **Una dirección equivocada aquí no es un bug. Es una persona conduciendo dos horas con el carro lleno de agua hasta un lugar que no recibe nada, durante una emergencia.**
@@ -94,12 +96,12 @@ pnpm install
 ## Aportes de código
 
 ```bash
-pnpm run dev          # http://localhost:3000
+SITE_OPEN=1 pnpm run dev   # http://localhost:3000; sin SITE_OPEN verás la despedida
 pnpm run typecheck
 pnpm run build
 ```
 
-La app **funciona sin Supabase**: sin variables de entorno usa el seed estático en modo solo lectura. No necesitas credenciales para trabajar en la interfaz.
+La app **funciona sin Supabase**: con `SITE_OPEN=1` y sin más variables de entorno usa el seed estático en modo solo lectura. No necesitas credenciales para trabajar en la interfaz.
 
 Antes de abrir el PR, comprueba que sigue cumpliendo lo que el proyecto promete:
 
