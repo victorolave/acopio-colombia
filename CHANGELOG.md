@@ -13,6 +13,17 @@ en esa línea.
 
 <!-- release-notes:inicio -->
 
+## [2.0.0] — 2026-12-30
+
+### Código
+
+- **releases:** Cerrar el corte de v1.8.0 y arreglar el orden que lo rompio (#25) (d404b6e)
+- **cierre:** Cerrar el sitio con una despedida ilustrada (#38) (7596651)
+
+### Mantenimiento
+
+- **deps:** Cerrar las alertas de seguridad de next, maplibre y zod (#39) (0e5f1fa)
+
 ## [1.8.0] — 2026-08-15
 
 ### Código
@@ -169,6 +180,7 @@ Los enlaces `#N` apuntan a los pull requests del repositorio.
 [#6]: https://github.com/victorolave/acopio-colombia/pull/6
 [#7]: https://github.com/victorolave/acopio-colombia/pull/7
 [#13]: https://github.com/victorolave/acopio-colombia/pull/13
+[2.0.0]: https://github.com/victorolave/acopio-colombia/compare/v1.8.0...v2.0.0
 [1.8.0]: https://github.com/victorolave/acopio-colombia/compare/v1.7.0...v1.8.0
 [1.5.0]: https://github.com/victorolave/acopio-colombia/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/victorolave/acopio-colombia/compare/v1.3.0...v1.4.0
