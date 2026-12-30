@@ -13,7 +13,27 @@ en esa línea.
 
 <!-- release-notes:inicio -->
 
-## [2.0.0] — 2026-12-30
+## [2.0.0] — 2026-12-29
+
+**El sitio cerró.** Desde el 29 de diciembre de 2026 ya no publica centros de
+acopio ni recibe registros o reportes.
+
+Es una versión MAJOR porque rompe la promesa principal: decir a dónde llevar
+ayuda. Los 144 centros publicados llevaban sin revalidarse desde agosto, y una
+dirección vieja puede mandar a alguien a un lugar que ya no recibe donaciones.
+
+- **Si guardaste un enlace o una dirección:** el enlace abre ahora la despedida.
+  Confirma la dirección con la entidad responsable antes de llevar algo.
+- **Si quieres ayudar hoy:** la despedida enlaza a la Unidad Nacional para la
+  Gestión del Riesgo y a la Cruz Roja Colombiana.
+- **Si usabas las API:** `/api/submissions`, `/api/reports` y `/api/geocode`
+  responden 410.
+- **Si quieres reutilizar el proyecto:** el código sigue abierto con licencia
+  MIT. [DATOS.md](DATOS.md) explica cómo adaptarlo a otra emergencia, y `SITE_OPEN=1`, en
+  el build y en el arranque, vuelve a abrir el buscador.
+
+Gracias a quienes donaron, cargaron cajas, contestaron teléfonos y avisaron
+cuando un centro cerraba.
 
 ### Código
 
