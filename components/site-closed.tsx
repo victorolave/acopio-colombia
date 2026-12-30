@@ -36,9 +36,24 @@ export function SiteClosed() {
       <section className={cn(styles.night, "relative min-h-[calc(100svh-3.5rem)] overflow-hidden")}>
         <Scene time="night" className={cn(styles.scene, "h-[54%] lg:h-full")} />
         <div className="relative px-5 pb-[50svh] pt-10 md:px-[6vw] md:pt-[9vh] lg:pb-80">
-          <h1 className={cn(styles.display, "max-w-[9em] text-[clamp(3.25rem,6.6vw,6rem)]")}>
-            Gracias por ayudar, Colombia
-          </h1>
+          {/* La firma va como el crédito de un cartel: sola en el cielo, frente al título. */}
+          <div className="md:flex md:items-start md:justify-between md:gap-8">
+            <h1 className={cn(styles.display, "max-w-[9em] text-[clamp(3.25rem,6.6vw,6rem)]")}>
+              Gracias por ayudar, Colombia
+            </h1>
+            <p className="mt-7 shrink-0 text-lg leading-tight md:mt-1.5 md:text-right lg:text-[1.375rem]">
+              Un proyecto de
+              <a
+                href={AUTHOR.url}
+                className={cn(
+                  styles.display,
+                  "block py-1.5 text-[clamp(2.25rem,4vw,3.75rem)] decoration-2 underline-offset-[0.18em] hover:underline",
+                )}
+              >
+                {AUTHOR.name}
+              </a>
+            </p>
+          </div>
           <p className="mt-6 max-w-[34rem] text-xl leading-snug md:text-[1.375rem]">
             Este sitio cerró y ya no publica centros de acopio. Si guardaste una dirección de aquí,
             confírmala con la entidad responsable antes de llevar donaciones.

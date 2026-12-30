@@ -49,10 +49,13 @@ test.describe("Sitio cerrado", () => {
       "href",
       REPO_URL,
     );
-    await expect(page.getByRole("link", { name: AUTHOR.name })).toHaveAttribute(
-      "href",
-      AUTHOR.url,
-    );
+    // Dos firmas: bajo el título y al cierre de la página.
+    const firmas = page.getByRole("link", { name: AUTHOR.name });
+    await expect(firmas).toHaveCount(2);
+    await expect(firmas.first()).toBeInViewport({ ratio: 1 });
+    for (const firma of await firmas.all()) {
+      await expect(firma).toHaveAttribute("href", AUTHOR.url);
+    }
   });
 
   test("no hay desbordamiento horizontal", async ({ page }) => {
