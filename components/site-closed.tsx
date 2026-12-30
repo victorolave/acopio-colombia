@@ -39,7 +39,16 @@ export function SiteClosed() {
           <h1 className={cn(styles.display, "max-w-[9em] text-[clamp(3.25rem,6.6vw,6rem)]")}>
             Gracias por ayudar, Colombia
           </h1>
-          <p className="mt-6 max-w-[34rem] text-xl leading-snug md:text-[1.375rem]">
+          <p className="mt-3 text-lg md:mt-4 md:text-xl">
+            Un proyecto de{" "}
+            <a
+              href={AUTHOR.url}
+              className={cn(styles.link, "inline-flex min-h-11 items-center font-semibold text-[var(--amber)]")}
+            >
+              {AUTHOR.name}
+            </a>
+          </p>
+          <p className="mt-3 max-w-[34rem] text-xl leading-snug md:text-[1.375rem]">
             Este sitio cerró y ya no publica centros de acopio. Si guardaste una dirección de aquí,
             confírmala con la entidad responsable antes de llevar donaciones.
           </p>
